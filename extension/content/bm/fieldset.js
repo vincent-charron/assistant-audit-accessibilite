@@ -28,7 +28,7 @@ VCBM.define('fieldset', {
       ctx.outline(fs);
       const m = ctx.msg();
       const code = ctx.code('&lt;fieldset');
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const alert = () => m.classList.add('vc-bm-alert');
       const role = fs.getAttribute('role');
       const legend = fs.querySelector('legend');
@@ -73,7 +73,7 @@ VCBM.define('fieldset', {
           if (!fs.getAttribute('aria-labelledby') && !fs.getAttribute('aria-label') && !fs.getAttribute('title')) alert();
         }
         h += `&gt;${esc(norm(legend.textContent))}&lt;/legend&gt;`;
-        lc.innerHTML = h;
+        VCBM.util.setHTML(lc, h);
         m.appendChild(lc);
         if (first && !isHidden(legend)) legendText = text;
       }
@@ -93,10 +93,10 @@ VCBM.define('fieldset', {
       ctx.outline(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${el.tagName.toLowerCase()} role="${esc(el.getAttribute('role'))}"`);
-      for (const a of NAMING) if (el.hasAttribute(a)) code.innerHTML += ctx.attr(el, a);
-      if (el.getAttribute('aria-hidden') === 'true') code.innerHTML += ' ⛔<b>aria-hidden</b>="true"';
-      else if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) code.innerHTML += ' ⛔aucune propriété de nommage';
-      code.innerHTML += '&gt;';
+      for (const a of NAMING) if (el.hasAttribute(a)) VCBM.util.appendHTML(code, ctx.attr(el, a));
+      if (el.getAttribute('aria-hidden') === 'true') VCBM.util.appendHTML(code, ' ⛔<b>aria-hidden</b>="true"');
+      else if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) VCBM.util.appendHTML(code, ' ⛔aucune propriété de nommage');
+      VCBM.util.appendHTML(code, '&gt;');
       m.appendChild(code);
       const { name, desc } = computeName(el, '');
       m.appendChild(ctx.accName(name));

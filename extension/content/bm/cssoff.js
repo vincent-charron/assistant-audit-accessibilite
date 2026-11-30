@@ -7,8 +7,8 @@ VCBM.define('cssoff', {
     document.body.setAttribute('data-css-disabled', '');
     document.querySelectorAll('[style], link, style').forEach((el) => {
       if (el.tagName === 'STYLE') {
-        el.setAttribute(KEY, el.innerHTML);
-        el.innerHTML = '';
+        el.setAttribute(KEY, el.textContent);
+        el.textContent = '';
       } else if (el.tagName === 'LINK') {
         el.setAttribute(KEY, '');
         el.disabled = true;
@@ -29,7 +29,7 @@ VCBM.define('cssoff', {
       document.querySelectorAll(`[${KEY}]`).forEach((el) => {
         const v = el.getAttribute(KEY);
         el.removeAttribute(KEY);
-        if (el.tagName === 'STYLE') el.innerHTML = v;
+        if (el.tagName === 'STYLE') el.textContent = v;
         else if (el.tagName === 'LINK') el.disabled = false;
         else el.style.cssText = v;
       });

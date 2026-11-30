@@ -15,11 +15,11 @@ VCBM.define('contentcss', {
       const m = ctx.msg();
       const code = ctx.code();
       if (!empty(b)) {
-        code.innerHTML += `⛔:before ${esc(b)} `;
+        VCBM.util.appendHTML(code, `⛔:before ${esc(b)} `);
         before++;
       }
       if (!empty(a)) {
-        code.innerHTML += `⛔:after ${esc(a)}`;
+        VCBM.util.appendHTML(code, `⛔:after ${esc(a)}`);
         after++;
       }
       ctx.mark(el, 'vc-bm-class-outline-elt-before');

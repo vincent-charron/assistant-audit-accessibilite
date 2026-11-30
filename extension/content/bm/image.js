@@ -62,7 +62,7 @@ VCBM.define('image', {
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
       const alert = () => m.classList.add('vc-bm-alert');
-      const add = (html) => (code.innerHTML += html);
+      const add = (html) => VCBM.util.appendHTML(code, html);
 
       const lbIds = el.getAttribute('aria-labelledby');
       const lb = idrefTexts(el, 'aria-labelledby');

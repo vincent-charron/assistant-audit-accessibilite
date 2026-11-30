@@ -38,6 +38,24 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
+  /*
+   * Insertion de balisage sans innerHTML : le fragment est analysé par DOMParser dans
+   * un document inerte (aucun script exécuté, aucune ressource chargée), puis ses
+   * nœuds sont déplacés. Les valeurs venant de la page sont toujours échappées (esc).
+   */
+  const parser = new DOMParser();
+  const fragment = (html) => parser.parseFromString(`<!doctype html><body>${html}`, 'text/html').body;
+  /** Ajoute un fragment de balisage à la fin d'un élément */
+  const appendHTML = (el, html) => {
+    el.append(...fragment(html).childNodes);
+    return el;
+  };
+  /** Remplace le contenu d'un élément par un fragment de balisage */
+  const setHTML = (el, html) => {
+    el.replaceChildren(...fragment(html).childNodes);
+    return el;
+  };
+
   const uid = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
   const nonEmpty = (s) => s != null && String(s).trim() !== '';
@@ -1059,19 +1077,19 @@
     ctx.code = (html = '') => {
       const s = document.createElement('span');
       s.className = 'vc-bm-class-code';
-      s.innerHTML = html;
+      setHTML(s, html);
       return s;
     };
     ctx.accName = (name) => {
       const s = document.createElement('span');
       s.className = 'vc-bm-class-accessible-name';
-      s.innerHTML = ` <b>Nom :</b> ${esc(name)}`;
+      setHTML(s, ` <b>Nom :</b> ${esc(name)}`);
       return s;
     };
     ctx.accDesc = (desc) => {
       const s = document.createElement('span');
       s.className = 'vc-bm-accessible-description';
-      s.innerHTML = ` <b>Description :</b> ${esc(desc)}`;
+      setHTML(s, ` <b>Description :</b> ${esc(desc)}`);
       return s;
     };
     /** Affichage d'un attribut : ` <b>attr</b>="valeur"` (propriété de nommage masquable) */
@@ -1089,9 +1107,7 @@
     ctx.counts = [];
     ctx.counter = () => ctx.counts;
     ctx.count = (html) => {
-      const t = document.createElement('template');
-      t.innerHTML = html;
-      const text = norm(t.content.textContent);
+      const text = norm(fragment(html).textContent);
       if (text) ctx.counts.push(text);
     };
 
@@ -1264,6 +1280,8 @@
     },
     util: {
       esc,
+      appendHTML,
+      setHTML,
       norm,
       nonEmpty,
       qsa,

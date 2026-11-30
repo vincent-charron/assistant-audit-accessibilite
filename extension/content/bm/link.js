@@ -25,7 +25,7 @@ VCBM.define('link', {
       const visible = isVisible(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const alert = () => m.classList.add('vc-bm-alert');
       const href = el.getAttribute('href');
       const role = el.getAttribute('role');
@@ -84,7 +84,7 @@ VCBM.define('link', {
 
       const nameSpan = ctx.accName(name);
       if (name !== '⛔' && !name.toLowerCase().includes(visText.toLowerCase())) {
-        nameSpan.innerHTML += ' ⛔nom visible ≠ nom accessible';
+        VCBM.util.appendHTML(nameSpan, ' ⛔nom visible ≠ nom accessible');
         m.classList.add('vc-bm-name-mismatch'); // encart de couleur accent
       }
       m.appendChild(code);
@@ -121,7 +121,7 @@ VCBM.define('link', {
       if (a.getAttribute('role') === 'link') return;
       const m = ctx.msg();
       const code = ctx.code('&lt;a');
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       for (const at of NAMING) if (a.hasAttribute(at)) add(ctx.attr(a, at));
       for (const chk of CHECKS) if (a.getAttribute(chk.attribute) === chk.value) add(chk.text);
       const tabindex = a.getAttribute('tabindex');

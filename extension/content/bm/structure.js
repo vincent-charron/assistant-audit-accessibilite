@@ -15,7 +15,7 @@ VCBM.define('structure', {
       ctx.outline(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const role = el.getAttribute('role');
       const T = el.tagName;
 

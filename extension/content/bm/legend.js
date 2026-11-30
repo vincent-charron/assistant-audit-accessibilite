@@ -10,7 +10,7 @@ VCBM.define('legend', {
       ctx.outline(fig);
       const m = ctx.msg();
       const code = ctx.code('&lt;figure');
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const role = fig.getAttribute('role');
 
       if (role && role !== 'group' && role !== 'figure') add(` ⛔<b>role</b>="${esc(role)}"`);
@@ -30,9 +30,9 @@ VCBM.define('legend', {
         ctx.soft(cap);
         const mc = ctx.msg();
         const cc = ctx.code('&lt;figcaption');
-        if (cap.getAttribute('role')) cc.innerHTML += ` ⛔<b>role</b>="${esc(cap.getAttribute('role'))}"`;
-        if (cap.getAttribute('aria-hidden') === 'true') cc.innerHTML += ' ⛔<b>aria-hidden</b>="true"';
-        cc.innerHTML += '&gt;';
+        if (cap.getAttribute('role')) VCBM.util.appendHTML(cc, ` ⛔<b>role</b>="${esc(cap.getAttribute('role'))}"`);
+        if (cap.getAttribute('aria-hidden') === 'true') VCBM.util.appendHTML(cc, ' ⛔<b>aria-hidden</b>="true"');
+        VCBM.util.appendHTML(cc, '&gt;');
         mc.appendChild(cc);
         ctx.place(cap, mc);
       }

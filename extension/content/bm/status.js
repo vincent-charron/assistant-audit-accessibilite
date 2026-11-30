@@ -15,7 +15,7 @@ VCBM.define('status', {
       ctx.outline(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       for (const a of LIVE) if (el.hasAttribute(a)) add(` <b>${a}</b>="${esc(el.getAttribute(a))}"`);
       const role = el.getAttribute('role');
       if (ROLES.includes(role)) {

@@ -33,7 +33,7 @@ VCBM.define('table', {
       ctx.outline(t);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(t)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const alert = () => m.classList.add('vc-bm-alert');
 
       if (role && role !== 'table' && role !== 'presentation') add(` ⛔<b>role</b>="${esc(role)}"`);
@@ -67,7 +67,7 @@ VCBM.define('table', {
       ctx.soft(cell);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(cell)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const role = cell.getAttribute('role');
       if (cell.tagName === 'TH') {
         if (cell.getAttribute('scope')) add(` <b>scope</b>="${esc(cell.getAttribute('scope'))}"`);
@@ -108,14 +108,14 @@ VCBM.define('table', {
         ctx.soft(cap);
         const code = ctx.code('&lt;caption');
         if (cap.getAttribute('role')) {
-          code.innerHTML += ` ⛔<b>role</b>="${esc(cap.getAttribute('role'))}"`;
+          VCBM.util.appendHTML(code, ` ⛔<b>role</b>="${esc(cap.getAttribute('role'))}"`);
           m.classList.add('vc-bm-alert');
         }
         if (cap.getAttribute('aria-hidden') === 'true') {
-          code.innerHTML += ' ⛔<b>aria-hidden</b>="true"';
+          VCBM.util.appendHTML(code, ' ⛔<b>aria-hidden</b>="true"');
           m.classList.add('vc-bm-alert');
         }
-        code.innerHTML += '&gt;';
+        VCBM.util.appendHTML(code, '&gt;');
         m.appendChild(code);
         ctx.place(cap, m);
       } else {

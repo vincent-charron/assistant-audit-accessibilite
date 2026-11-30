@@ -27,7 +27,7 @@ VCBM.define('hiddencontent', {
         if (el.hidden) h += ' ⛔hidden';
         h += '&gt;';
         if (zero && cs.display !== 'none' && cs.visibility !== 'hidden') h += ` "${esc(norm(el.textContent))}"`;
-        code.innerHTML = h;
+        VCBM.util.setHTML(code, h);
       };
       render();
       m.appendChild(code);

@@ -44,7 +44,7 @@ VCBM.define('form', {
       ctx.outline(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const alert = () => m.classList.add('vc-bm-alert');
 
       for (const a of SHOWN) {
@@ -94,7 +94,7 @@ VCBM.define('form', {
 
       m.appendChild(code);
       if (placeholder && title && placeholder.trim() !== title.trim()) {
-        m.insertAdjacentHTML('beforeend', ' ⛔<code>placeholder</code> ≠ <code>title</code>');
+        VCBM.util.appendHTML(m, ' ⛔<code>placeholder</code> ≠ <code>title</code>');
       }
       if (role !== 'presentation' && role !== 'none') {
         m.appendChild(ctx.accName(name));

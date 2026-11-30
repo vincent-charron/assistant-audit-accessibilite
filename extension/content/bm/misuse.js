@@ -21,10 +21,10 @@ VCBM.define('misuse', {
       const role = el.getAttribute('role');
       if (role === 'presentation' || role === 'none') {
         m.classList.add('vc-bm-alert');
-        code.innerHTML += ` ⛔role="${esc(role)}"`;
+        VCBM.util.appendHTML(code, ` ⛔role="${esc(role)}"`);
         flagged++;
-      } else if (role) code.innerHTML += ` role="${esc(role)}"`;
-      code.innerHTML += '&gt;';
+      } else if (role) VCBM.util.appendHTML(code, ` role="${esc(role)}"`);
+      VCBM.util.appendHTML(code, '&gt;');
       m.appendChild(code);
       ctx.place(el, m);
     });

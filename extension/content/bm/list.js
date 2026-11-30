@@ -11,13 +11,13 @@ VCBM.define('list', {
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
       const role = el.getAttribute('role');
-      if (role) code.innerHTML += role !== 'list' ? ` ⛔<b>role</b>="${esc(role)}"` : ` <b>role</b>="${esc(role)}"`;
-      if (el.getAttribute('aria-hidden') === 'true') code.innerHTML += ' ⛔<b>aria-hidden</b>="true"';
+      if (role) VCBM.util.appendHTML(code, role !== 'list' ? ` ⛔<b>role</b>="${esc(role)}"` : ` <b>role</b>="${esc(role)}"`);
+      if (el.getAttribute('aria-hidden') === 'true') VCBM.util.appendHTML(code, ' ⛔<b>aria-hidden</b>="true"');
       if (el.tagName === 'UL' && (!role || role === 'list')) ul++;
       if (el.tagName === 'OL' && !role) ol++;
       if (el.tagName === 'DL' && !role) dl++;
       if (role === 'list' && el.tagName !== 'UL' && el.tagName !== 'OL') roleList++;
-      code.innerHTML += '&gt;';
+      VCBM.util.appendHTML(code, '&gt;');
       m.appendChild(code);
       ctx.place(el, m);
     });
@@ -29,12 +29,12 @@ VCBM.define('list', {
       const code = ctx.code(`&lt;${tag(el)}`);
       const role = el.getAttribute('role');
       if (EXPECTED[el.tagName]) {
-        if (role && role !== EXPECTED[el.tagName]) code.innerHTML += ` ⛔<b>role</b>="${esc(role)}"`;
+        if (role && role !== EXPECTED[el.tagName]) VCBM.util.appendHTML(code, ` ⛔<b>role</b>="${esc(role)}"`);
       } else {
-        code.innerHTML += ` <b>role</b>="${esc(role)}"`;
+        VCBM.util.appendHTML(code, ` <b>role</b>="${esc(role)}"`);
       }
-      if (el.getAttribute('aria-hidden') === 'true') code.innerHTML += ' ⛔<b>aria-hidden</b>="true"';
-      code.innerHTML += '&gt;';
+      if (el.getAttribute('aria-hidden') === 'true') VCBM.util.appendHTML(code, ' ⛔<b>aria-hidden</b>="true"');
+      VCBM.util.appendHTML(code, '&gt;');
       m.appendChild(code);
       ctx.place(el, m);
     });

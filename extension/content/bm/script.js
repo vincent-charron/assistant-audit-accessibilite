@@ -27,7 +27,7 @@ VCBM.define('script', {
       ctx.outline(el);
       const m = ctx.msg();
       const code = ctx.code(`&lt;${tag(el)}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       const alert = () => m.classList.add('vc-bm-alert');
 
       if (role === 'application' || role === 'window') {

@@ -17,7 +17,7 @@ VCBM.define('heading', {
       else if (role === 'heading') nbRole++;
       const m = ctx.msg();
       const code = ctx.code(`&lt;${t}`);
-      const add = (h) => (code.innerHTML += h);
+      const add = (h) => VCBM.util.appendHTML(code, h);
       if (role && role !== 'heading') add(` ⛔<b>role</b>="${esc(role)}"`);
       else if (role) add(` <b>role</b>="${esc(role)}"`);
       if (el.getAttribute('aria-hidden') === 'true') add(' ⛔<b>aria-hidden</b>="true"');
