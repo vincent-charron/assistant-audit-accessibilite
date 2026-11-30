@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Assistant RGAA – Bookmarklets",
+  "version": "0.2.1",
+  "description": "Panneau latéral listant les critères RGAA 4.1.2 et les bookmarklets d'aide à l'audit associés à chaque critère.",
+  "author": "Vincent Charron",
+  "homepage_url": "https://www.vincentcharron.fr",
+  "minimum_chrome_version": "121",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "192": "icons/icon-192.png" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "assistant-rgaa-bookmarklets@vincentcharron.fr",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["sidePanel", "scripting", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "side_panel": { "default_path": "sidepanel/panel.html" },
+  "sidebar_action": {
+    "default_title": "Assistant RGAA",
+    "default_panel": "sidepanel/panel.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" },
+    "open_at_install": false
+  },
+  "action": {
+    "default_title": "Ouvrir l'Assistant RGAA – Bookmarklets",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Ouvrir le panneau Assistant RGAA"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assistant RGAA – Bookmarklets</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1 class="sr-only">Assistant RGAA – Bookmarklets d'audit</h1>
+      <p class="page">Page analysée : <span id="page-url">…</span></p>
+    </header>
+
+    <div id="permission" class="permission" hidden>
+      <p>L'extension a besoin de l'autorisation d'accéder aux sites pour lancer les bookmarklets.</p>
+      <button type="button" id="grant" class="btn btn--accent btn--sm">Autoriser l'accès aux sites</button>
+    </div>
+
+    <!-- Toujours visible en haut du panneau : outils généraux et choix de la thématique -->
+    <div class="sticky-head">
+      <section class="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title" class="tools-title">Outils généraux</h2>
+        <div id="general-tools" class="tool-row"></div>
+      </section>
+      <div class="filters">
+        <label class="field__label" for="theme">Thématique</label>
+        <select id="theme" class="select"></select>
+      </div>
+    </div>
+
+    <main>
+      <section id="view-criteres" aria-labelledby="crit-title">
+        <h2 id="crit-title" class="sr-only">Critères RGAA 4.1.2</h2>
+        <p id="crit-count" class="count" aria-live="polite"></p>
+        <div id="criteres-list"></div>
+      </section>
+    </main>
+
+    <div class="bottom-bar">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section id="counter" class="counter" aria-label="Compteurs des bookmarklets actifs" hidden></section>
+    </div>
+
+    <footer class="foot">
+      <p>
+        Raccourcis dans la page : <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Retour arrière</kbd> réinitialiser les bookmarklets ·
+        <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> afficher/masquer les messages ·
+        <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> masquer les éléments cachés.
+      </p>
+    </footer>
+
+    <script src="../data/criteres.js"></script>
+    <script src="../data/bookmarklets.js"></script>
+    <script src="../data/autocomplete-tokens.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

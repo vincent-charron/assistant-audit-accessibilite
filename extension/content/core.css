@@ -1,0 +1,337 @@
+/*
+ * Styles communs des annotations des bookmarklets – Design System VC.
+ *
+ * Injectés via scripting.insertCSS : ils ne sont pas soumis à la CSP de la page
+ * et survivent à la désactivation des feuilles de style (outil 0).
+ *
+ * RÈGLE : la mise en évidence ne doit JAMAIS modifier la page. Rien n'est ajouté
+ * sur les éléments audités ni inséré dans leur flux : cadres et messages sont
+ * dessinés dans un calque superposé (#vc-bm-layer, position: fixed, enfant de
+ * <html>), positionné par core.js avec getBoundingClientRect().
+ * Les options d'affichage (classes vc-bm-* du <body>) sont recopiées sur le calque.
+ */
+
+:root {
+  --vc-bm-primary-50: #edf7ef;
+  --vc-bm-primary-700: #275c36;
+  --vc-bm-primary-900: #1a3d24;
+  --vc-bm-accent-100: #fef8d9;
+  --vc-bm-accent-500: #f5c842;
+  --vc-bm-accent-700: #c49a00;
+  --vc-bm-ink-800: #1a1a1a;
+  --vc-bm-paper-base: #fdfaf4;
+  --vc-bm-paper-bright: #ffffff;
+  --vc-bm-error: #c0392b;
+  --vc-bm-info: #2773ae;
+  --vc-bm-font-body: 'Luciole', Verdana, Geneva, sans-serif;
+  --vc-bm-font-code: 'Fira Code', Consolas, 'Courier New', monospace;
+}
+
+/* ---------- Calque superposé ---------- */
+#vc-bm-layer {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 2147481000 !important;
+  contain: strict !important;
+  display: block !important;
+}
+#vc-bm-layer .vc-bm-box,
+#vc-bm-layer .vc-bm-card {
+  position: absolute !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+
+
+/* ---------- Cadres ---------- */
+#vc-bm-layer .vc-bm-box.vc-bm-class-outline-elt:not(.vc-bm-outline-is-hidden),
+#vc-bm-layer:not(.vc-bm-hide-hidden-elements) .vc-bm-box.vc-bm-class-outline-elt.vc-bm-outline-is-hidden,
+#vc-bm-layer .vc-bm-box.vc-bm-class-outline-elt-before {
+  outline: 3px solid var(--vc-bm-primary-700) !important;
+}
+#vc-bm-layer .vc-bm-box.vc-bm-class-outline-soft { outline: 2px dashed var(--vc-bm-accent-700) !important; outline-offset: -2px !important; }
+#vc-bm-layer .vc-bm-box.vc-bm-class-outline-elt-nc { outline: 3px dotted var(--vc-bm-accent-700) !important; }
+#vc-bm-layer .vc-bm-box.vc-bm-cell-headers-error { outline: 2px dotted var(--vc-bm-error) !important; outline-offset: -2px !important; }
+/* Focus forcé : double anneau accolé (bleu foncé contre l'élément, jaune autour),
+   visible sur fond clair comme sur fond sombre */
+#vc-bm-layer .vc-bm-box.vc-bm-focus-elt {
+  box-shadow: 0 0 0 4px #0b2e6f !important;
+  outline: 4px solid var(--vc-bm-accent-500) !important;
+  outline-offset: 4px !important;
+}
+
+/* Cadre clignotant (« Montrer » depuis le panneau latéral) */
+#vc-bm-layer .vc-bm-box.vc-bm-flash {
+  outline: 4px solid var(--vc-bm-accent-500) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 4px var(--vc-bm-primary-900), 0 0 24px rgba(39, 92, 54, 0.6) !important;
+  animation: vc-bm-flash 0.6s ease-in-out 4 alternate !important;
+}
+@keyframes vc-bm-flash { from { opacity: 1; } to { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  #vc-bm-layer .vc-bm-box.vc-bm-flash { animation: none !important; }
+}
+
+/* ---------- Messages (étiquettes du calque) ---------- */
+#vc-bm-layer .vc-bm-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  max-width: min(420px, calc(100vw - 8px)) !important;
+}
+.vc-bm-class-message-group { display: none !important; }
+
+/* Barre d'outils de l'encart : poignée de déplacement, masquer/rétablir */
+#vc-bm-layer .vc-bm-card-tools {
+  display: flex !important;
+  gap: 2px !important;
+  pointer-events: auto !important;
+}
+#vc-bm-layer .vc-bm-card-tools button {
+  all: unset !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 20px !important;
+  height: 18px !important;
+  padding: 0 4px !important;
+  font: 700 13px/1 var(--vc-bm-font-body) !important;
+  background: var(--vc-bm-accent-500) !important;
+  color: var(--vc-bm-ink-800) !important;
+  border: 2px solid var(--vc-bm-ink-800) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  touch-action: none !important;
+}
+#vc-bm-layer .vc-bm-card-tools button[hidden] { display: none !important; }
+#vc-bm-layer .vc-bm-card-tools button:hover { background: var(--vc-bm-paper-base) !important; }
+#vc-bm-layer .vc-bm-card-tools button:focus-visible { outline: 2px solid var(--vc-bm-ink-800) !important; outline-offset: 1px !important; }
+#vc-bm-layer .vc-bm-card-tools .vc-bm-card-grip { cursor: grab !important; }
+#vc-bm-layer .vc-bm-card-dragging .vc-bm-card-grip { cursor: grabbing !important; }
+#vc-bm-layer .vc-bm-card-dragging { z-index: 1 !important; }
+/* Contenu supplémentaire masqué (noms, descriptions, propriétés de nommage) */
+#vc-bm-layer .vc-bm-card.vc-bm-card-folded span.vc-bm-class-accessible-name,
+#vc-bm-layer .vc-bm-card.vc-bm-card-folded span.vc-bm-accessible-description,
+#vc-bm-layer .vc-bm-card.vc-bm-card-folded span.vc-bm-class-name-property { display: none !important; }
+
+#vc-bm-layer .vc-bm-class-message-group {
+  font-family: var(--vc-bm-font-body) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 18px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  background: var(--vc-bm-primary-900) !important;
+  color: var(--vc-bm-paper-base) !important;
+  border: 2px solid var(--vc-bm-ink-800) !important;
+  padding: 2px 6px !important;
+  box-shadow: 3px 3px 0 var(--vc-bm-ink-800) !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+#vc-bm-layer .vc-bm-class-message-group span.vc-bm-class-code { font-family: var(--vc-bm-font-code) !important; }
+#vc-bm-layer .vc-bm-class-message-group b { font-weight: 700 !important; }
+#vc-bm-layer .vc-bm-class-message-group * { font-size: 12px !important; color: inherit !important; background: transparent !important; }
+
+#vc-bm-layer.vc-bm-property-message-group .vc-bm-class-message-group,
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-element-is-hidden { display: block !important; }
+#vc-bm-layer.vc-bm-hide-hidden-elements .vc-bm-class-message-group.vc-bm-element-is-hidden { display: none !important; }
+
+/* Nom visible ≠ nom accessible : encart de couleur accent (une alerte rouge reste prioritaire) */
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-name-mismatch { background: var(--vc-bm-accent-500) !important; color: var(--vc-bm-ink-800) !important; }
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-alert { background: var(--vc-bm-error) !important; color: var(--vc-bm-paper-base) !important; }
+
+/* ---------- Noms / descriptions accessibles ---------- */
+#vc-bm-layer span.vc-bm-class-accessible-name,
+#vc-bm-layer span.vc-bm-accessible-description { display: none !important; }
+#vc-bm-layer.vc-bm-property-accessible-name span.vc-bm-class-accessible-name,
+#vc-bm-layer.vc-bm-property-accessible-name span.vc-bm-accessible-description {
+  display: block !important;
+  margin: 2px -6px -2px !important;
+  padding: 0 6px !important;
+  background: var(--vc-bm-accent-100) !important;
+  color: var(--vc-bm-ink-800) !important;
+}
+
+/* ---------- Propriétés de nommage ---------- */
+#vc-bm-layer span.vc-bm-class-name-property { display: none !important; }
+#vc-bm-layer.vc-bm-property-name-property span.vc-bm-class-name-property { display: inline !important; }
+
+/* =================== Styles spécifiques (calque uniquement) =================== */
+
+/* 01 Images : liens contenant des images */
+#vc-bm-layer.vc-bm-script-image .vc-bm-box.vc-bm-image-outline-link-with-image {
+  outline: 3px dashed var(--vc-bm-accent-700) !important;
+  outline-offset: 3px !important;
+}
+
+/* 01 Images : images consécutives hors écran regroupées */
+#vc-bm-layer .vc-bm-offscreen-group { white-space: normal !important; border-color: var(--vc-bm-accent-500) !important; }
+#vc-bm-layer .vc-bm-offscreen-group .vc-bm-offscreen-title { display: block !important; font-weight: 700 !important; color: var(--vc-bm-accent-500) !important; }
+#vc-bm-layer .vc-bm-offscreen-list { margin: 2px 0 0 !important; padding: 0 0 0 22px !important; list-style: decimal outside !important; }
+#vc-bm-layer .vc-bm-offscreen-list > li {
+  display: list-item !important;
+  margin: 2px 0 0 !important;
+  padding: 1px 4px !important;
+  white-space: pre-wrap !important;
+  font-size: 12px !important;
+  color: var(--vc-bm-paper-base) !important;
+}
+#vc-bm-layer .vc-bm-offscreen-list > li::marker { color: var(--vc-bm-accent-500); font-weight: 700; }
+#vc-bm-layer .vc-bm-offscreen-list > li.vc-bm-alert-item { background: var(--vc-bm-error) !important; }
+#vc-bm-layer.vc-bm-property-accessible-name .vc-bm-offscreen-list span:is(.vc-bm-class-accessible-name, .vc-bm-accessible-description) { margin: 2px 0 0 !important; }
+
+/* 06 Liens : 2e message (nom accessible) */
+#vc-bm-layer.vc-bm-script-link .vc-bm-class-message-group + .vc-bm-class-message-group {
+  background: var(--vc-bm-primary-700) !important;
+}
+
+/* 09.2 / 12.6 Structure : un style de cadre par zone */
+#vc-bm-layer.vc-bm-script-structure .vc-bm-box:is(.vc-bm-tag-header, [data-role="banner"]) { outline: 4px dashed var(--vc-bm-error) !important; outline-offset: -4px !important; }
+#vc-bm-layer.vc-bm-script-structure .vc-bm-box:is(.vc-bm-tag-nav, [data-role="navigation"]) { outline: 4px dotted var(--vc-bm-primary-700) !important; outline-offset: -4px !important; }
+#vc-bm-layer.vc-bm-script-structure .vc-bm-box:is(.vc-bm-tag-main, [data-role="main"]) { outline: 5px double var(--vc-bm-primary-900) !important; outline-offset: -5px !important; }
+#vc-bm-layer.vc-bm-script-structure .vc-bm-box:is(.vc-bm-tag-footer, [data-role="contentinfo"]) { outline: 4px solid var(--vc-bm-info) !important; outline-offset: -4px !important; }
+#vc-bm-layer.vc-bm-script-structure .vc-bm-box[data-role="search"] { outline: 4px groove var(--vc-bm-accent-700) !important; outline-offset: -4px !important; }
+
+/* 09.3 Listes : repérage discret des liens */
+#vc-bm-layer.vc-bm-script-list .vc-bm-box.vc-bm-tag-a { outline-width: 1px !important; outline-color: var(--vc-bm-ink-800) !important; }
+#vc-bm-layer.vc-bm-script-list .vc-bm-card.vc-bm-tag-a .vc-bm-class-message-group { background: #444 !important; line-height: 14px !important; }
+
+/* 10.6 Liens en environnement de texte */
+#vc-bm-layer.vc-bm-script-linkcolor .vc-bm-box { outline-offset: 2px !important; }
+
+/* 10.5 Désactivation des images de fond (outil de test : modifie volontairement le rendu) */
+body.vc-bm-script-disableimg * { background-image: none !important; }
+body.vc-bm-script-disableimg img { opacity: 0 !important; }
+
+/* 10.12 Espacement du texte (outil de test : modifie volontairement le rendu) */
+body.vc-bm-script-textspacing * {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+body.vc-bm-script-textspacing p { margin-bottom: 2em !important; }
+
+/* 03.2 Contrastes : textes sous le seuil, textes sur image de fond (à vérifier) */
+#vc-bm-layer .vc-bm-box.vc-bm-contrast-shown { outline: 3px solid var(--vc-bm-accent-700) !important; outline-offset: 1px !important; }
+#vc-bm-layer .vc-bm-box.vc-bm-contrast-ko { outline: 3px solid var(--vc-bm-error) !important; outline-offset: 1px !important; }
+#vc-bm-layer .vc-bm-box.vc-bm-contrast-check { outline: 2px dashed var(--vc-bm-accent-700) !important; outline-offset: 1px !important; }
+
+/* Sélection d'un élément / d'un point depuis le panneau (outils de contraste) */
+body.vc-bm-picking, body.vc-bm-picking * { cursor: crosshair !important; }
+#vc-bm-layer .vc-bm-box.vc-bm-pick { outline: 3px solid var(--vc-bm-accent-500) !important; box-shadow: 0 0 0 2px var(--vc-bm-ink-800) !important; }
+/* Loupe de la pipette : zoom, pastille et code hexa de la couleur survolée */
+#vc-bm-layer .vc-bm-loupe {
+  position: absolute !important;
+  display: grid !important;
+  gap: 6px !important;
+  padding: 6px !important;
+  background: var(--vc-bm-primary-900) !important;
+  border: 2px solid var(--vc-bm-ink-800) !important;
+  box-shadow: 3px 3px 0 var(--vc-bm-ink-800) !important;
+  pointer-events: none !important;
+}
+#vc-bm-layer .vc-bm-loupe[hidden] { display: none !important; }
+#vc-bm-layer .vc-bm-loupe-zoom { position: relative !important; inline-size: 99px !important; block-size: 99px !important; }
+#vc-bm-layer .vc-bm-loupe-zoom canvas { display: block !important; inline-size: 99px !important; block-size: 99px !important; image-rendering: pixelated !important; border: 1px solid var(--vc-bm-paper-base) !important; box-sizing: border-box !important; }
+#vc-bm-layer .vc-bm-loupe-zoom::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 45px !important;
+  top: 45px !important;
+  inline-size: 9px !important;
+  block-size: 9px !important;
+  outline: 2px solid var(--vc-bm-accent-500) !important;
+  box-shadow: 0 0 0 3px var(--vc-bm-ink-800) !important;
+}
+#vc-bm-layer .vc-bm-loupe-info { display: flex !important; align-items: center !important; gap: 6px !important; }
+#vc-bm-layer .vc-bm-loupe-swatch { display: inline-block !important; inline-size: 18px !important; block-size: 18px !important; border: 2px solid var(--vc-bm-paper-base) !important; }
+#vc-bm-layer .vc-bm-loupe-hex { font: 700 13px/1 var(--vc-bm-font-code) !important; color: var(--vc-bm-paper-base) !important; }
+
+/* Capture d'écran de la pipette : annotations masquées */
+body.vc-bm-capture ~ #vc-bm-layer { visibility: hidden !important; }
+
+/* Éléments du calque hors champ ou sans message visible */
+#vc-bm-layer .vc-bm-box[hidden],
+#vc-bm-layer .vc-bm-card[hidden] { display: none !important; }
+
+/* Notification (Ctrl+Alt+H) */
+html body #vc-bm-toast {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: var(--vc-bm-primary-900) !important;
+  color: var(--vc-bm-paper-base) !important;
+  padding: 10px 20px !important;
+  border: 2px solid var(--vc-bm-ink-800) !important;
+  box-shadow: 4px 4px 0 var(--vc-bm-accent-500) !important;
+  font: 13px/1.4 var(--vc-bm-font-body) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.4s ease !important;
+  z-index: 2147483000 !important;
+}
+html body #vc-bm-toast.show { opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body #vc-bm-toast { transition: none !important; }
+}
+
+/* Pipette : écran transparent qui empêche les survols de la page (option « Vérifier les survols » décochée) */
+#vc-bm-shield {
+  all: initial !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  background: transparent !important;
+  cursor: crosshair !important;
+}
+
+/* ---------- Encart commun d'une liste (liens, images…) et pastilles numérotées ---------- */
+#vc-bm-layer ol.vc-bm-list-items {
+  all: unset !important;
+  display: none !important;
+  box-sizing: border-box !important;
+  list-style: decimal outside !important;
+  margin: 0 !important;
+  padding: 2px 4px 2px 28px !important;
+  max-width: 100% !important;
+  background: var(--vc-bm-paper-base) !important;
+  color: var(--vc-bm-ink-800) !important;
+  border: 2px solid var(--vc-bm-ink-800) !important;
+  box-shadow: 3px 3px 0 var(--vc-bm-ink-800) !important;
+  font: 700 12px/18px var(--vc-bm-font-body) !important;
+}
+#vc-bm-layer.vc-bm-property-message-group ol.vc-bm-list-items { display: block !important; }
+#vc-bm-layer .vc-bm-card-folded ol.vc-bm-list-items { display: none !important; }
+#vc-bm-layer ol.vc-bm-list-items > li {
+  all: unset !important;
+  display: list-item !important;
+  margin: 2px 0 !important;
+}
+#vc-bm-layer ol.vc-bm-list-items > li .vc-bm-class-message-group { box-shadow: none !important; }
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-list-head { font-weight: 700 !important; }
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-badge-num {
+  min-width: 20px !important;
+  padding: 0 5px !important;
+  line-height: 16px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  box-shadow: 2px 2px 0 var(--vc-bm-ink-800) !important;
+}
+
+/* Information neutre (ex. absence de titre ou de résumé : à vérifier, pas une erreur) */
+#vc-bm-layer .vc-bm-class-message-group.vc-bm-info { background: var(--vc-bm-info) !important; color: var(--vc-bm-paper-base) !important; }
