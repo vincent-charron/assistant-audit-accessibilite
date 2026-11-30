@@ -116,6 +116,15 @@ for (const [name, clean] of Object.entries(targets)) {
   cpSync(SRC, out, { recursive: true });
   const manifest = clean(JSON.parse(readFileSync(join(SRC, 'manifest.json'), 'utf8')));
   writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  // background.js : ne garde que le bloc <chrome> ou <firefox> du navigateur ciblé
+  const bg = join(out, 'background.js');
+  const other = name === 'chrome' ? 'firefox' : 'chrome';
+  writeFileSync(
+    bg,
+    readFileSync(bg, 'utf8')
+      .replace(new RegExp(`// <${other}>[\\s\\S]*?// </${other}>\\n?`, 'g'), '')
+      .replace(new RegExp(`// </?${name}>\\n?`, 'g'), '')
+  );
   console.log(`✔ ${out}`);
 
   if (process.argv.includes('--zip')) {
