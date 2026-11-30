@@ -1,7 +1,7 @@
 /*
  * Construit les paquets Chrome/Edge et Firefox à partir du dossier extension/.
  *   node build.mjs          -> dist/chrome/ et dist/firefox/
- *   node build.mjs --zip    -> + dist/assistant-rgaa-chrome.zip et dist/assistant-rgaa-firefox.zip
+ *   node build.mjs --zip    -> + dist/assistant-audit-accessibilite-chrome.zip et dist/assistant-audit-accessibilite-firefox.zip
  *
  * Le zip est écrit sans dépendance (zlib natif) : les archives produites par
  * `tar -a` sous Windows ne sont pas lisibles par Firefox.
@@ -119,7 +119,7 @@ for (const [name, clean] of Object.entries(targets)) {
   console.log(`✔ ${out}`);
 
   if (process.argv.includes('--zip')) {
-    const zip = join(DIST, `assistant-rgaa-${name}.zip`);
+    const zip = join(DIST, `assistant-audit-accessibilite-${name}.zip`);
     zipDir(out, zip);
     console.log(`✔ ${zip}`);
   }

@@ -9,7 +9,7 @@ L'interface utilise le Design System VC de [vincentcharron.fr](https://www.vince
 
 ```
 node build.mjs         # dist/chrome/ et dist/firefox/
-node build.mjs --zip   # + dist/assistant-rgaa-chrome.zip et dist/assistant-rgaa-firefox.zip
+node build.mjs --zip   # + dist/assistant-audit-accessibilite-chrome.zip et dist/assistant-audit-accessibilite-firefox.zip
 npx web-ext lint -s dist/firefox   # vérification Firefox (0 erreur)
 ```
 

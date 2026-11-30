@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Assistant RGAA – Bookmarklets",
+  "name": "Assistant d'audit d'accessibilité (RGAA)",
   "version": "0.2.1",
-  "description": "Panneau latéral listant les critères RGAA 4.1.2 et les bookmarklets d'aide à l'audit associés à chaque critère.",
+  "description": "Aide à l'audit d'accessibilité RGAA 4.1.2 : les 106 critères dans un panneau latéral, avec des outils de vérification par critère.",
   "author": "Vincent Charron",
   "homepage_url": "https://www.vincentcharron.fr",
   "minimum_chrome_version": "121",
@@ -19,19 +19,19 @@
   "background": { "service_worker": "background.js", "scripts": ["background.js"] },
   "side_panel": { "default_path": "sidepanel/panel.html" },
   "sidebar_action": {
-    "default_title": "Assistant RGAA",
+    "default_title": "Assistant d'audit d'accessibilité (RGAA)",
     "default_panel": "sidepanel/panel.html",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" },
     "open_at_install": false
   },
   "action": {
-    "default_title": "Ouvrir l'Assistant RGAA – Bookmarklets",
+    "default_title": "Ouvrir l'Assistant d'audit d'accessibilité (RGAA)",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
   },
   "commands": {
     "_execute_action": {
       "suggested_key": { "default": "Alt+Shift+R" },
-      "description": "Ouvrir le panneau Assistant RGAA"
+      "description": "Ouvrir le panneau de l'Assistant d'audit d'accessibilité (RGAA)"
     }
   }
 }
