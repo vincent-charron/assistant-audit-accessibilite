@@ -162,13 +162,15 @@ Ce projet a été conçu par Vincent Charron et développé avec l'aide de [Clau
 
 © 2026 Vincent Charron – [vincentcharron.fr](https://www.vincentcharron.fr)
 
-Ce projet est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE.md).
+Ce projet est distribué sous la licence [PolyForm Noncommercial 1.0.0](LICENSE.md), avec une autorisation supplémentaire pour les audits facturés.
 
 - **Autorisé** : l'utiliser, l'étudier, le modifier et le partager, gratuitement, pour tout usage non commercial. Cela vaut pour les particuliers, les associations, les établissements d'enseignement et de recherche et les organismes publics.
-- **Interdit sans accord** : tout usage commercial, par exemple l'intégrer à une offre payante ou s'en servir pour des prestations d'audit facturées. Pour un tel usage, contactez l'auteur.
+- **Autorisé pour les audits facturés** : s'en servir comme outil pour réaliser des audits d'accessibilité payants, en indépendant ou en entreprise, à condition de **citer l'extension dans chaque rapport d'audit**, avec son nom, son auteur et l'adresse du dépôt. Par exemple :
+  > Audit réalisé avec l'aide de l'extension Assistant d'audit d'accessibilité (RGAA) de Vincent Charron – https://github.com/vincent-charron/assistant-audit-accessibilite
+- **Interdit sans accord** : tout autre usage commercial, par exemple vendre ou distribuer l'extension contre rémunération, ou l'intégrer à un produit ou un service payant. Pour un tel usage, contactez l'auteur.
 - **À conserver** : en cas de redistribution, la licence et la mention de copyright.
 
-Ce n'est pas une licence « open source » au sens de l'OSI, car elle exclut l'usage commercial.
+Ce n'est pas une licence « open source » au sens de l'OSI, car elle restreint l'usage commercial.
 
 ### Logo
 
